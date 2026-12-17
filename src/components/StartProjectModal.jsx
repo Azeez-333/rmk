@@ -6,7 +6,6 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
   const [volume, setVolume] = useState('1000');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [notes, setNotes] = useState('');
   const [fileName, setFileName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -37,7 +36,7 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
         volume,
         name,
         email,
-        notes,
+        notes: '',
         fileName,
       });
       onClose();
@@ -46,18 +45,17 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-surface-charcoal border-2 border-border-strong rounded-3xl p-6 md:p-8 my-8 shadow-2xl relative"
+        className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-surface-charcoal border-2 border-border-strong rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-border-subtle mb-6">
+        <div className="flex items-start justify-between gap-3 pb-4 border-b border-border-subtle mb-5">
           <div>
             <div className="inline-flex items-center gap-2 font-label-uppercase text-xs text-primary-container tracking-widest uppercase mb-1 px-3 py-1 rounded-full bg-surface-card border border-border-strong">
-              <span className="w-2 h-2 rounded-full bg-primary-container"></span>
               HIGH-PRIORITY ATELIER INTAKE
             </div>
             <h2 className="font-headline-md text-2xl text-pure-white uppercase mt-1">
@@ -66,7 +64,7 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:text-pure-white border border-border-strong hover:border-primary-container hover:bg-surface-card transition-colors cursor-pointer"
+            className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-text-muted hover:text-pure-white border border-border-strong hover:border-primary-container hover:bg-surface-card transition-colors cursor-pointer"
           >
             ✕
           </button>

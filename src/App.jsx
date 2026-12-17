@@ -3,9 +3,9 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import TrustedBy from './components/TrustedBy';
 import Metrics from './components/Metrics';
-import WhyRMK from './components/WhyRMK';
-import Gifting from './components/Gifting';
+import BoxAssembly from './components/BoxAssembly';
 import WhatWeDo from './components/WhatWeDo';
+import BoxCustomizer from './components/BoxCustomizer';
 import Showcase from './components/Showcase';
 import Process from './components/Process';
 import TickerStrip from './components/TickerStrip';
@@ -29,10 +29,6 @@ export default function App() {
     setIsStartProjectOpen(true);
   };
 
-  const handleSelectTier = (tier) => {
-    handleOpenStartProject(`Corporate Gifting (${tier.title} Tier)`);
-  };
-
   const handleSelectCapability = (cap) => {
     handleOpenStartProject(cap.title);
   };
@@ -44,16 +40,15 @@ export default function App() {
   };
 
   return (
-    <div className="bg-surface-black min-h-screen text-on-surface antialiased selection:bg-primary-container selection:text-pure-white flex flex-col w-full overflow-x-hidden">
+    <div className="bg-surface-black min-h-screen text-on-surface antialiased selection:bg-primary-container selection:text-pure-white flex flex-col w-full overflow-x-clip">
       {/* Fixed Header (Without top free bar) */}
       <Header
         onOpenStartProject={() => handleOpenStartProject('Custom Boxes')}
-        onOpenConsultation={() => handleOpenStartProject('Die-Line Audit & Consultation')}
       />
 
       {/* Main Content */}
-      <main className="w-full pt-16 sm:pt-20 bg-surface-black flex-1 overflow-x-hidden">
-        <div className="flex flex-col w-full overflow-x-hidden">
+      <main className="w-full pt-16 sm:pt-20 bg-surface-black flex-1 overflow-x-clip">
+        <div className="flex flex-col w-full overflow-x-clip">
           {/* 1. Hero Section */}
           <Hero onOpenStartProject={() => handleOpenStartProject('Custom Boxes')} />
 
@@ -63,14 +58,14 @@ export default function App() {
           {/* 3. Key Metrics Bar */}
           <Metrics />
 
-          {/* 4. Why RMK Over Traditional Brands */}
-          <WhyRMK />
-
-          {/* 5. Corporate Gifts */}
-          <Gifting onSelectTier={handleSelectTier} />
+          {/* 3.5. Scroll-Driven Exploded -> United Box Assembly */}
+          <BoxAssembly onOpenStartProject={() => handleOpenStartProject('Custom Boxes')} />
 
           {/* 6. What We Do */}
           <WhatWeDo onSelectCapability={handleSelectCapability} />
+
+          {/* 6.5. Interactive 3D Box Customizer */}
+          <BoxCustomizer onRequestQuote={(summary) => handleOpenStartProject(summary)} />
 
           {/* 7. Brands We Pack For (Showcase) */}
           <Showcase onSelectCaseStudy={(study) => setSelectedCaseStudy(study)} />

@@ -36,7 +36,6 @@ export default function Footer({ onOpenLegal }) {
               </p>
             </div>
             <div className="mt-space-xl font-label-uppercase text-label-uppercase text-text-muted flex items-center gap-space-sm">
-              <span className="w-2 h-2 bg-primary-container inline-block"></span>
               {BRAND_INFO.resolutionSpec}
             </div>
           </div>
@@ -105,11 +104,11 @@ export default function Footer({ onOpenLegal }) {
               <ul className="space-y-space-sm font-body-sm text-body-sm">
                 <li className="border-b border-border-subtle/50 pb-space-xs">
                   <a
-                    href="#why-rmk"
-                    onClick={(e) => scrollToSection(e, 'why-rmk')}
+                    href="#customizer"
+                    onClick={(e) => scrollToSection(e, 'customizer')}
                     className="text-pure-white hover:text-primary-container transition-colors"
                   >
-                    Why RMK
+                    3D Box Studio
                   </a>
                 </li>
                 <li className="border-b border-border-subtle/50 pb-space-xs">
@@ -128,15 +127,6 @@ export default function Footer({ onOpenLegal }) {
                     className="text-pure-white hover:text-primary-container transition-colors"
                   >
                     Showcase
-                  </a>
-                </li>
-                <li className="border-b border-border-subtle/50 pb-space-xs">
-                  <a
-                    href="#gifting"
-                    onClick={(e) => scrollToSection(e, 'gifting')}
-                    className="text-pure-white hover:text-primary-container transition-colors"
-                  >
-                    Corporate Gifting
                   </a>
                 </li>
                 <li className="border-b border-border-subtle/50 pb-space-xs">

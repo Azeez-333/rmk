@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BRAND_INFO, NAV_LINKS } from '../constants/data';
 
-export default function Header({ onOpenStartProject, onOpenConsultation }) {
+export default function Header({ onOpenStartProject }) {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -11,7 +11,7 @@ export default function Header({ onOpenStartProject, onOpenConsultation }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = ['why-rmk', 'what-we-do', 'showcase', 'process', 'gifting', 'contact'];
+      const sections = ['customizer', 'what-we-do', 'showcase', 'process', 'contact'];
       const scrollPos = window.scrollY + 140;
 
       for (let i = sections.length - 1; i >= 0; i--) {

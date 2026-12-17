@@ -30,22 +30,19 @@ const HERO_SLIDES = [
 
 export default function Hero({ onOpenStartProject }) {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   // Touch Swipe Gesture State for Mobile
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
-  // Auto-advance Carousel every 4 seconds
+  // Auto-advance Carousel every 3.5 seconds continuously
   useEffect(() => {
-    if (isPaused) return;
-
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4000);
+    }, 3500);
 
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, []);
 
   // Touch handling for mobile swipe
   const handleTouchStart = (e) => {
@@ -85,8 +82,6 @@ export default function Hero({ onOpenStartProject }) {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       className="relative w-full overflow-hidden bg-surface-black text-pure-white -mt-16 sm:-mt-20 pt-24 sm:pt-32 md:pt-40 pb-14 sm:pb-20 select-none"
     >
       {/* Background Carousel Slides with Cross-fade & Ken Burns effect */}
@@ -97,7 +92,7 @@ export default function Hero({ onOpenStartProject }) {
             <div
               key={slide.id}
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                isActive ? 'opacity-40 z-10' : 'opacity-0 z-0'
+                isActive ? 'opacity-80 z-10' : 'opacity-0 z-0'
               }`}
             >
               <div
@@ -110,9 +105,8 @@ export default function Hero({ onOpenStartProject }) {
           );
         })}
 
-        {/* Cinematic Gradient Overlays */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-b from-surface-black/90 via-surface-black/60 to-surface-black pointer-events-none"></div>
-        <div className="absolute inset-0 z-20 bg-radial-gradient from-transparent via-surface-black/45 to-surface-black pointer-events-none"></div>
+        {/* Balanced Gradient Overlay: keeps background vivid while preserving text contrast */}
+        <div className="absolute inset-0 z-20 bg-gradient-to-b from-surface-black/75 via-surface-black/35 to-surface-black/90 pointer-events-none"></div>
       </div>
 
       {/* Hero Content Overlay (Always Visible & Prominent) */}
@@ -128,7 +122,7 @@ export default function Hero({ onOpenStartProject }) {
         </h1>
 
         {/* Subtitle */}
-        <p className="font-body-md text-xs sm:text-base md:text-lg text-text-muted max-w-xl mx-auto mb-6 sm:mb-10 px-3 leading-relaxed">
+        <p className="font-body-md text-xs sm:text-base md:text-lg text-pure-white/85 max-w-xl mx-auto mb-6 sm:mb-10 px-3 leading-relaxed drop-shadow">
           {BRAND_INFO.subheading}
         </p>
 

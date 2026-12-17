@@ -105,7 +105,6 @@ export default function Process() {
 
         {/* Milestone Indicator Helper */}
         <div className="mt-8 font-label-uppercase text-xs text-text-muted tracking-widest flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-black border border-border-subtle">
-          <span className="w-2 h-2 rounded-full bg-primary-container"></span>
           <span>CLICK OR HOVER ANY PHASE TO INSPECT PRODUCTION GATEWAYS</span>
         </div>
       </div>

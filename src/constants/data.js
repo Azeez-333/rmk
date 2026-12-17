@@ -11,11 +11,10 @@ export const BRAND_INFO = {
 };
 
 export const NAV_LINKS = [
-  { label: "WHY RMK", href: "#why-rmk", id: "why-rmk" },
+  { label: "3D STUDIO", href: "#customizer", id: "customizer" },
   { label: "WHAT WE DO", href: "#what-we-do", id: "what-we-do" },
   { label: "SHOWCASE", href: "#showcase", id: "showcase" },
   { label: "PROCESS", href: "#process", id: "process" },
-  { label: "GIFTING", href: "#gifting", id: "gifting" },
   { label: "CONTACT", href: "#contact", id: "contact" },
 ];
 
@@ -55,132 +54,6 @@ export const METRICS = [
     suffix: "%",
     label: "ON-TIME DELIVERY",
     color: "text-primary-container",
-  },
-];
-
-export const WHY_CHOOSE_US = {
-  badge: "WHY CHOOSE US",
-  title: "WHY RMK OVER TRADITIONAL BRANDS?",
-  featured: {
-    number: "01",
-    title: "STAND OUT DESIGNS",
-    description:
-      "Packaging that instantly grabs attention and differentiates your brand on crowded retail shelves. When 20 products look the same, yours doesn't have to. Bold, strategic design is the difference between being picked up and being passed over.",
-    researchTag: "RESEARCH SAYS",
-    researchText: "Under 3 seconds. That's all you get.",
-    solutionTag: "THE SOLUTION",
-    solutionText: "Packaging that does the talking.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuATHmZTxsDfmQ0gFCDbX4Lr1l2Qf1QeU-Pg2ptolodKHKuLqKIc1zqamCYXwcwlaUVDhZkyxoF7CJxut2bvhS2KUKokKSn41MpOPYsAJG2tmOuzg7BIWHOpXqLexb9hIuneW2zsxHpgxNNOvfefZdYOGezNKuO7wV1s_UYwINfVvKex2wmZKWW5OUVm3_EwANhb2SEIYW5PEWJHs0pPpNHqkesGu8980ewALCCpCePpDBRbxZ9LuECMng",
-    badgeLabel: "SHELF DOMINANCE",
-  },
-  subFeatures: [
-    {
-      number: "02",
-      icon: "tune",
-      color: "text-primary-container",
-      title: "100% CUSTOMIZATION",
-      description:
-        "Every dimension, material, finish, and fold is tailored precisely to your brand identity. No templates, no compromises. Your packaging built from scratch around your vision.",
-      footerLeft: "ZERO TEMPLATES",
-      footerRight: "• BESPOKE",
-      footerRightColor: "text-pure-white",
-    },
-    {
-      number: "03",
-      icon: "hotel_class",
-      color: "text-gold-badge",
-      title: "PREMIUM FINISHES",
-      description:
-        "From soft-touch matte lamination to gold foiling, embossing, and spot UV, we bring luxury tactile finishes that commoditized printers simply cannot execute.",
-      footerLeft: "FOIL & UV READY",
-      footerRight: "• LUXURY",
-      footerRightColor: "text-gold-badge",
-    },
-    {
-      number: "04",
-      icon: "bolt",
-      color: "text-tertiary",
-      title: "RAPID TURNAROUND",
-      description:
-        "Our streamlined industrial manufacturing line means you never miss a commercial launch deadline. We produce swiftly without sacrificing micron-level accuracy.",
-      footerLeft: "EXPRESS RUNS",
-      footerRight: "• 7 DAYS AVG",
-      footerRightColor: "text-tertiary",
-    },
-    {
-      number: "05",
-      icon: "forest",
-      color: "text-secondary",
-      title: "ECO MATERIALS",
-      description:
-        "FSC-certified kraft boards, non-toxic soy-based inks, and biodegradable structural inserts that align your packaging directly with modern sustainability standards.",
-      footerLeft: "FSC CERTIFIED",
-      footerRight: "• 100% RECYCLABLE",
-      footerRightColor: "text-secondary",
-    },
-  ],
-};
-
-export const GIFTING_TIERS = [
-  {
-    id: "starter",
-    badge: "CORPORATE / EVENTS",
-    title: "STARTER",
-    price: "₹699",
-    unit: " / box",
-    minUnits: "MIN 25 UNITS",
-    description:
-      "Perfect for employee recognition, event giveaways, or a simple thank-you. Compact, beautifully finished, with your brand on every piece.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCkZTkt13wK566bQsA9RsY723wDW5MZg4CcVEFzhQdi_PS3Q8uhi27cP2Y4KadwbIzC0Cvs4Pe_Dn0Gki8yCnXFqtnQd0HOfhZaID5rfzZnQDZO5lWxJIG9Xw2VNI5dJmzndTA8e0QeFElqLdrhswLfWNtRpADI2tuQ5jaBodKQs8hPbHr0bnjkXEdmmULwvS-eCzIYSUZCri65h7uQaJl_72XO3wif0AhPn6fSvlcYM65gV5LA94c56g",
-    features: [
-      "Custom branded magnetic or tuck box",
-      "Sleek ceramic travel tumbler or mug",
-      "Soft-cover notebook with debossed logo",
-      "Branded executive metal ballpoint pen",
-    ],
-  },
-  {
-    id: "signature",
-    badge: "CLIENT APPRECIATION",
-    title: "SIGNATURE",
-    price: "₹1,299",
-    unit: " / box",
-    minUnits: "BESPOKE RIBBON",
-    tag: "MOST POPULAR",
-    isPopular: true,
-    description:
-      "Curated to leave a lasting impression on key clients and partners. Premium finishes, artisanal items — your brand commands high attention.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCkBDM__vJ5ihk_vdx5xT1mMTcOV028lZPTHIfL20SJv8um-BkTlGiKVnPOkH_5s0dZ0RnCsjr_FsYDhSqHlT4fxZrw4cy0-H1g5Y1FzA-LTfUUEpOoTAdqA7BCqrHaMggekegnLaHAHYMnrY5yBQbBxXdhkWiHhZlcuuWZvJBG7flbkIbMGLmqtAtPc5OAoe3TqUivB0_iLajd1VNXzLwY5HryllcAF-o9TsH0gQGwm57Gqn1gxRrDpQ",
-    features: [
-      "Rigid luxury box with gold foil stamping",
-      "Artisanal hand-poured scented soy candle",
-      "Double-wall matte insulated flask",
-      "Gourmet roasted treats & organic tea vials",
-      "Custom foil-stamped unboxing card",
-    ],
-  },
-  {
-    id: "supreme",
-    badge: "LUXURY / EXCLUSIVE",
-    title: "SUPREME",
-    price: "₹4,999",
-    unit: " / box",
-    minUnits: "FULL ATELIER CRAFT",
-    tag: "TOP TIER",
-    description:
-      "Reserved for the extraordinary. Foil-stamped packaging, luxury hamper, artisanal everything. The ultimate physical gift that closes multi-million deals.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBINOKWoj2GUNNqHD6_SWrhU76dgR7Z6Rg2z3zXpnAiS54nq9LvGRfz9_f_sTCAP4Hz8fbe-cE-EI1MEgmQxcpAkfpnjJGvXAKHMoPMx4lmAQoMdYpXOgYnVA0Qu6DEUOQuk58L9aqDKXtE7JYf94ohIIgl-b8AyzDDZl3Q6fRig3W61daU5pCGF8plw_jbNXE2rcJftdVFbdKnrQ8t7oW6FlLu8qG7h73B1BFt3bVpDU_Kk9AeehQdgg",
-    features: [
-      "Double-tier sliding drawer trunk box with lock",
-      "Full grain Italian leather desk pad & accessories",
-      "Precision engraved titanium vacuum flask",
-      "Single-origin premium Belgian chocolate assortment",
-      "Bespoke satin ribbon with metallic foil brand print",
-    ],
   },
 ];
 
