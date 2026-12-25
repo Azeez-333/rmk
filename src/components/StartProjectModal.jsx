@@ -58,13 +58,13 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
             <div className="inline-flex items-center gap-2 font-label-uppercase text-xs text-primary-container tracking-widest uppercase mb-1 px-3 py-1 rounded-full bg-surface-card border border-border-strong">
               HIGH-PRIORITY ATELIER INTAKE
             </div>
-            <h2 className="font-headline-md text-2xl text-pure-white uppercase mt-1">
-              START YOUR PROJECT // FAST ESTIMATE
+            <h2 className="font-headline-md text-2xl text-on-surface uppercase mt-1">
+              START YOUR PROJECT
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-text-muted hover:text-pure-white border border-border-strong hover:border-primary-container hover:bg-surface-card transition-colors cursor-pointer"
+            className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-text-muted hover:text-on-surface border border-border-strong hover:border-primary-container hover:bg-surface-card transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -78,12 +78,12 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {[
-                'Custom Boxes',
-                'Premium Labels',
-                'Branded Bags',
-                'Promotional Print',
-                'Corporate Gifting',
-                'Custom Hardware Merch',
+                'Rigid Boxes',
+                'Corrugated Boxes',
+                'Mono Cartons',
+                'Paper Bags',
+                'Foil & UV Printing',
+                'Corporate & Event',
               ].map((item) => (
                 <button
                   type="button"
@@ -91,8 +91,8 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
                   onClick={() => setCategory(item)}
                   className={`p-3 text-xs uppercase font-button-text rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                     category === item
-                      ? 'border-primary-container bg-primary-container/20 text-pure-white shadow-sm'
-                      : 'border-border-subtle bg-surface-black text-text-muted hover:border-border-strong hover:text-pure-white'
+                      ? 'border-primary-container bg-primary-container/15 text-on-surface font-bold shadow-sm'
+                      : 'border-border-subtle bg-surface-black text-text-muted hover:border-border-strong hover:text-on-surface'
                   }`}
                 >
                   {item}
@@ -125,8 +125,8 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
                     onClick={() => toggleFinish(finish)}
                     className={`p-2.5 text-xs rounded-xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                       selected
-                        ? 'border-gold-badge bg-gold-badge/15 text-pure-white shadow-sm'
-                        : 'border-border-subtle bg-surface-black text-text-muted hover:border-border-strong hover:text-pure-white'
+                        ? 'border-gold-badge bg-gold-badge/15 text-on-surface font-bold shadow-sm'
+                        : 'border-border-subtle bg-surface-black text-text-muted hover:border-border-strong hover:text-on-surface'
                     }`}
                   >
                     <span>{finish}</span>
@@ -146,7 +146,7 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
               <select
                 value={volume}
                 onChange={(e) => setVolume(e.target.value)}
-                className="w-full h-11 bg-surface-container-lowest border border-border-strong rounded-xl px-3 text-pure-white focus:outline-none focus:border-primary-container text-xs cursor-pointer"
+                className="w-full h-11 bg-surface-container-lowest border border-border-strong rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary-container text-xs cursor-pointer"
               >
                 <option value="250">Sample Run (250 units)</option>
                 <option value="500">Pilot (500 units)</option>
@@ -176,8 +176,8 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Elena Rostova // Kestrel Co."
-                className="w-full h-11 bg-surface-container-lowest border border-border-strong rounded-xl px-3 text-pure-white placeholder-text-muted/50 focus:outline-none focus:border-primary-container text-xs"
+                placeholder="e.g. Elena Rostova, Kestrel Co."
+                className="w-full h-11 bg-surface-container-lowest border border-border-strong rounded-xl px-3 text-on-surface placeholder-text-muted/50 focus:outline-none focus:border-primary-container text-xs"
               />
             </div>
             <div>
@@ -190,7 +190,7 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="founder@brand.com"
-                className="w-full h-11 bg-surface-container-lowest border border-border-strong rounded-xl px-3 text-pure-white placeholder-text-muted/50 focus:outline-none focus:border-primary-container text-xs"
+                className="w-full h-11 bg-surface-container-lowest border border-border-strong rounded-xl px-3 text-on-surface placeholder-text-muted/50 focus:outline-none focus:border-primary-container text-xs"
               />
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
               <span className="material-symbols-outlined text-2xl text-text-muted block mb-1">
                 upload_file
               </span>
-              <p className="text-xs text-pure-white font-medium">
+              <p className="text-xs text-on-surface font-medium">
                 {fileName ? `Attached: ${fileName}` : 'Drop PDF, AI, or Dieline Package or click to browse'}
               </p>
               <p className="text-[10px] text-text-muted mt-0.5">Max size 50MB. Vector .AI / .PDF preferred</p>

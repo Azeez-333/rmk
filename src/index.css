@@ -9,9 +9,9 @@
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
-    background-color: #0A0A0A;
-    color: #e5e2e1;
-    font-family: 'Space Grotesk', sans-serif;
+    background-color: #FFFFFF;
+    color: #3B0204;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   #root {
@@ -26,13 +26,13 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0A0A0A;
+    background: #FFFFFF;
   }
   ::-webkit-scrollbar-thumb {
-    background: #262626;
+    background: #C28E42;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ff544e;
+    background: #E51C23;
   }
 }
 
@@ -72,6 +72,37 @@
   animation-play-state: paused;
 }
 
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  display: inline-flex;
+  animation: marquee-ltr 24s linear infinite;
+}
+
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}
+
+@keyframes box-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-box-float {
+  animation: box-float 4.2s ease-in-out infinite;
+}
+
 /* Tactile hot-foil shimmer sweep on hover */
 .foil-shimmer {
   position: relative;
@@ -101,8 +132,8 @@
 .bg-radial-glow {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(255, 84, 78, 0.16) 0%,
-    rgba(238, 192, 104, 0.05) 42%,
+    rgba(229, 28, 35, 0.14) 0%,
+    rgba(194, 142, 66, 0.08) 42%,
     transparent 72%
   );
 }
@@ -118,26 +149,6 @@
 .reveal-up.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* GPU-composited 3D tilt card (driven by CSS vars, zero React re-renders) */
-.tilt-card {
-  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale3d(1, 1, 1);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.tilt-card:hover {
-  will-change: transform;
-  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale3d(1.02, 1.02, 1.02);
-  transition: transform 0.08s linear, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.tilt-sheen {
-  background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.14),
-    transparent 65%
-  );
 }
 
 /* Procedural packaging textures for 3D Box Customizer */
@@ -229,13 +240,7 @@
     transform: none;
     transition: none;
   }
-  .foil-shimmer::after,
-  .tilt-sheen {
+  .foil-shimmer::after {
     display: none;
-  }
-  .tilt-card,
-  .tilt-card:hover {
-    transform: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 }

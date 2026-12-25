@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PROCESS_STEPS } from '../constants/data';
+import { Magnetic } from './Magnetic';
 
 export default function Process() {
   const [hoveredStep, setHoveredStep] = useState(null);
@@ -16,10 +17,10 @@ export default function Process() {
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* Section Header */}
         <div className="text-center max-w-2xl mb-space-3xl">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-surface-card border border-border-strong text-primary-container font-label-uppercase text-xs tracking-widest uppercase mb-1">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-surface-card border border-secondary/40 text-secondary font-label-uppercase text-xs tracking-widest uppercase mb-1">
             PRODUCTION LIFECYCLE
           </span>
-          <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-pure-white uppercase tracking-tight mt-1">
+          <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase tracking-tight mt-1">
             OUR PROCESS
           </h2>
           <p className="font-body-md text-sm sm:text-base text-text-muted mt-2">
@@ -63,17 +64,17 @@ export default function Process() {
               const isFocal = activeLimit !== null && stepNum === activeLimit;
 
               return (
-                <div
-                  key={stepNum}
-                  onClick={() => setSelectedStep(stepNum === selectedStep ? null : stepNum)}
-                  onMouseEnter={() => setHoveredStep(stepNum)}
-                  className="process-step group flex flex-col items-center text-center cursor-pointer select-none transition-transform duration-200 hover:-translate-y-1"
-                >
+                <Magnetic key={stepNum} strength={0.18} scale={1.03} maxOffset={6}>
+                  <div
+                    onClick={() => setSelectedStep(stepNum === selectedStep ? null : stepNum)}
+                    onMouseEnter={() => setHoveredStep(stepNum)}
+                    className="process-step group flex flex-col items-center text-center cursor-pointer select-none"
+                  >
                   {/* Step Circle */}
                   <div
                     className={`step-circle w-14 h-14 rounded-full border-2 flex items-center justify-center font-headline-md text-headline-md mb-space-md transition-all duration-300 ease-out ${
                       isActive
-                        ? 'bg-primary-container text-pure-white border-pure-white shadow-[0_0_20px_rgba(255,84,78,0.4)] scale-100'
+                        ? 'bg-primary-container text-pure-white border-pure-white shadow-[0_0_20px_rgba(224,62,56,0.35)] scale-100'
                         : 'bg-surface-card border-border-strong text-text-muted/60 shadow-none scale-95'
                     } ${isFocal ? 'scale-110 ring-4 ring-primary-container/30' : ''}`}
                   >
@@ -83,7 +84,7 @@ export default function Process() {
                   {/* Step Title */}
                   <h3
                     className={`step-title font-headline-md text-headline-md text-[18px] uppercase mb-1 transition-colors duration-300 ${
-                      isActive ? 'text-pure-white' : 'text-text-muted/60'
+                      isActive ? 'text-on-surface' : 'text-text-muted/60'
                     }`}
                   >
                     {stepItem.title}
@@ -98,6 +99,7 @@ export default function Process() {
                     {stepItem.description}
                   </p>
                 </div>
+                </Magnetic>
               );
             })}
           </div>

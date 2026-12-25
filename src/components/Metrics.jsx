@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { METRICS } from '../constants/data';
 import { useInView } from '../hooks/useInView';
+import { Magnetic } from './Magnetic';
 
 function AnimatedNumber({ target, active }) {
   const numericTarget = Number.parseInt(target, 10);
@@ -46,34 +47,33 @@ export default function Metrics() {
     >
       <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-gutter">
         {METRICS.map((metric, idx) => (
-          <div
-            key={idx}
-            style={{ transitionDelay: `${idx * 80}ms` }}
-            className={`reveal-up ${
-              isInView ? 'is-visible' : ''
-            } p-3.5 sm:p-space-lg rounded-2xl bg-surface-charcoal border border-border-subtle hover:border-primary-container transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-md hover:shadow-primary-container/5`}
-          >
-            <div className="flex items-baseline justify-between mb-space-sm gap-1">
-              <span className="font-metric-num text-2xl sm:text-4xl lg:text-metric-num text-pure-white flex items-baseline tracking-tight tabular-nums">
-                <AnimatedNumber target={metric.value} active={isInView} />
-                <span
-                  className={`${metric.color} ${
-                    metric.isTextSuffix ? 'text-base sm:text-headline-md font-bold' : ''
-                  }`}
-                >
-                  {metric.suffix}
+          <Magnetic key={idx} strength={0.18} scale={1.02} maxOffset={6} className="h-full">
+            <div
+              data-metric-card
+              className="h-full p-3.5 sm:p-space-lg rounded-2xl bg-surface-charcoal border border-border-subtle hover:border-primary-container transition-colors duration-300 flex flex-col justify-between group shadow-md hover:shadow-primary-container/5"
+            >
+              <div className="flex items-baseline justify-between mb-space-sm gap-1">
+                <span className="font-metric-num text-2xl sm:text-4xl lg:text-metric-num text-on-surface flex items-baseline tracking-tight tabular-nums">
+                  <AnimatedNumber target={metric.value} active={isInView} />
+                  <span
+                    className={`${metric.color} ${
+                      metric.isTextSuffix ? 'text-base sm:text-headline-md font-bold' : ''
+                    }`}
+                  >
+                    {metric.suffix}
+                  </span>
                 </span>
-              </span>
-              <span
-                className={`font-label-uppercase text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-surface-black border border-border-subtle ${metric.color} shrink-0`}
-              >
-                {metric.code}
-              </span>
+                <span
+                  className={`font-label-uppercase text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-surface-black border border-border-subtle ${metric.color} shrink-0`}
+                >
+                  {metric.code}
+                </span>
+              </div>
+              <p className="font-label-uppercase text-[10px] sm:text-xs text-text-muted uppercase tracking-widest group-hover:text-on-surface transition-colors">
+                {metric.label}
+              </p>
             </div>
-            <p className="font-label-uppercase text-[10px] sm:text-xs text-text-muted uppercase tracking-widest group-hover:text-pure-white transition-colors">
-              {metric.label}
-            </p>
-          </div>
+          </Magnetic>
         ))}
       </div>
     </section>

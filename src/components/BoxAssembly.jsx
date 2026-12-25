@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Magnetic } from './Magnetic';
 
 const TOTAL_FRAMES = 48;
 
@@ -213,7 +214,7 @@ export default function BoxAssembly({ onOpenStartProject }) {
               SCROLL TO ASSEMBLE
             </div>
 
-            <h2 className="font-headline-lg text-2xl sm:text-3xl lg:text-4xl text-pure-white uppercase tracking-tight leading-[1.05]">
+            <h2 className="font-headline-lg text-2xl sm:text-3xl lg:text-4xl text-on-surface uppercase tracking-tight leading-[1.05]">
               ENGINEERED TO <span className="text-primary-container">UNITE</span> IN ONE SNAP.
             </h2>
 
@@ -223,33 +224,34 @@ export default function BoxAssembly({ onOpenStartProject }) {
                 const isActive = idx === activeStageIndex;
                 const isPassed = idx < activeStageIndex;
                 return (
-                  <div
-                    key={stage.code}
-                    className={`p-3 rounded-xl border transition-all duration-300 ${
-                      isActive
-                        ? 'bg-surface-charcoal border-primary-container shadow-lg shadow-primary-container/10'
-                        : isPassed
-                        ? 'bg-surface-charcoal/50 border-border-strong opacity-80'
-                        : 'bg-surface-black/60 border-border-subtle opacity-50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-0.5">
-                      <span
-                        className={`font-label-uppercase text-[11px] tracking-widest ${
-                          isActive ? 'text-primary-container font-bold' : 'text-text-muted'
-                        }`}
-                      >
-                        {stage.code} // {stage.title}
-                      </span>
-                    </div>
-                    <p
-                      className={`font-body-sm text-xs sm:text-sm text-text-muted leading-snug ${
-                        isActive ? 'block' : 'hidden sm:block'
+                  <Magnetic key={stage.code} strength={0.16} scale={1.015} maxOffset={5}>
+                    <div
+                      className={`p-3 rounded-xl border transition-all duration-300 ${
+                        isActive
+                          ? 'bg-surface-charcoal border-primary-container shadow-lg shadow-primary-container/10'
+                          : isPassed
+                          ? 'bg-surface-charcoal/50 border-border-strong opacity-80'
+                          : 'bg-surface-black/60 border-border-subtle opacity-50'
                       }`}
                     >
-                      {stage.desc}
-                    </p>
-                  </div>
+                      <div className="flex items-center justify-between mb-0.5">
+                        <span
+                          className={`font-label-uppercase text-[11px] tracking-widest ${
+                            isActive ? 'text-primary-container font-bold' : 'text-text-muted'
+                          }`}
+                        >
+                          {stage.code} · {stage.title}
+                        </span>
+                      </div>
+                      <p
+                        className={`font-body-sm text-xs sm:text-sm text-text-muted leading-snug ${
+                          isActive ? 'block' : 'hidden sm:block'
+                        }`}
+                      >
+                        {stage.desc}
+                      </p>
+                    </div>
+                  </Magnetic>
                 );
               })}
             </div>
@@ -258,7 +260,7 @@ export default function BoxAssembly({ onOpenStartProject }) {
             <div className="flex flex-col gap-3 pt-1">
               <div className="flex items-center justify-between font-label-uppercase text-[11px] text-text-muted">
                 <span>ASSEMBLY PROGRESS</span>
-                <span className="text-pure-white font-bold">{progressPct}%</span>
+                <span className="text-on-surface font-bold">{progressPct}%</span>
               </div>
               <div className="w-full h-1.5 bg-surface-card rounded-full overflow-hidden border border-border-subtle">
                 <div
@@ -268,34 +270,36 @@ export default function BoxAssembly({ onOpenStartProject }) {
               </div>
 
               <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={onOpenStartProject}
-                  className="foil-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-container text-pure-white font-button-text text-xs sm:text-sm uppercase tracking-wider font-bold hover:brightness-110 transition-all shadow-lg shadow-primary-container/20"
-                >
-                  <span>BUILD YOUR CUSTOM BOX</span>
-                  <span className="material-symbols-outlined text-base">arrow_forward</span>
-                </button>
+                <Magnetic className="inline-block">
+                  <button
+                    type="button"
+                    onClick={onOpenStartProject}
+                    className="foil-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-container text-pure-white font-button-text text-xs sm:text-sm uppercase tracking-wider font-bold hover:brightness-110 transition-all shadow-lg shadow-primary-container/20"
+                  >
+                    <span>BUILD YOUR CUSTOM BOX</span>
+                    <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  </button>
+                </Magnetic>
               </div>
             </div>
           </div>
 
-          {/* Right Pre-Decoded Canvas Stage (Zero-Lag Scrubbing, Watermark Cropped) */}
+          {/* Right Pre-Decoded Canvas Stage (Dark studio frame keeps the black box video seamless) */}
           <div className="lg:col-span-7 relative">
-            <div className="relative w-full aspect-video rounded-2xl bg-surface-black border border-border-strong overflow-hidden shadow-2xl">
+            <div className="relative w-full aspect-video rounded-2xl bg-[#0A0A0A] border border-border-strong overflow-hidden shadow-2xl">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-6 bg-radial-glow opacity-60"
               />
 
-              {/* Hidden video used only for background frame decoding */}
+              {/* Offscreen video (avoid display:none so iOS/macOS Safari decodes frames) */}
               <video
                 ref={videoRef}
                 src="/box-assemble.mp4"
                 muted
                 playsInline
                 preload="auto"
-                className="hidden"
+                className="absolute w-px h-px opacity-0 pointer-events-none"
               />
 
               <canvas
@@ -308,19 +312,19 @@ export default function BoxAssembly({ onOpenStartProject }) {
               {/* Subtle bottom-right corner mask */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 z-10 w-32 h-20 bg-gradient-to-tl from-surface-black via-surface-black/80 to-transparent"
+                className="pointer-events-none absolute bottom-0 right-0 z-10 w-32 h-20 bg-gradient-to-tl from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent"
               />
 
               {/* Top-left HUD badge */}
-              <div className="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-surface-black/85 border border-border-subtle backdrop-blur-sm font-label-uppercase text-[10px] sm:text-[11px] text-pure-white flex items-center gap-2">
+              <div className="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-black/80 border border-white/15 backdrop-blur-sm font-label-uppercase text-[10px] sm:text-[11px] text-pure-white flex items-center gap-2">
                 <span>
-                  {progressPct >= 95 ? 'BOX UNITED // 100%' : `ASSEMBLING // ${progressPct}%`}
+                  {progressPct >= 95 ? 'BOX UNITED · 100%' : `ASSEMBLING · ${progressPct}%`}
                 </span>
               </div>
 
               {/* Bottom-right scroll hint */}
               <div
-                className={`absolute bottom-3 right-3 z-20 px-3 py-1 rounded-full bg-surface-black/85 border border-border-subtle backdrop-blur-sm font-label-uppercase text-[10px] text-text-muted transition-opacity duration-300 ${
+                className={`absolute bottom-3 right-3 z-20 px-3 py-1 rounded-full bg-black/80 border border-white/15 backdrop-blur-sm font-label-uppercase text-[10px] text-white/80 transition-opacity duration-300 ${
                   progressPct > 15 ? 'opacity-0' : 'opacity-100'
                 }`}
               >

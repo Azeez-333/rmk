@@ -5,23 +5,23 @@ export default function CaseStudyModal({ caseStudy, onClose, onStartProjectForSt
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto bg-surface-charcoal border-2 border-border-strong rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-2xl relative"
+        className="w-full max-w-3xl bg-surface-charcoal border-2 border-border-strong rounded-3xl p-6 md:p-8 my-8 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:text-pure-white border border-border-strong hover:border-primary-container hover:bg-surface-card transition-colors cursor-pointer z-10"
+          className="absolute top-6 right-6 w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:text-pure-white border border-border-strong hover:border-primary-container hover:bg-surface-card transition-colors cursor-pointer"
         >
           ✕
         </button>
 
         {/* Header */}
-        <div className="mb-4 sm:mb-6 pr-12">
+        <div className="mb-6">
           <div className="inline-flex items-center gap-2 font-label-uppercase text-xs text-primary-container tracking-widest uppercase mb-1 px-3 py-1 rounded-full bg-surface-card border border-border-strong">
             <span>{caseStudy.number}</span>
             <span>//</span>
@@ -34,7 +34,7 @@ export default function CaseStudyModal({ caseStudy, onClose, onStartProjectForSt
         </div>
 
         {/* Hero Image */}
-        <div className="relative w-full h-48 sm:h-72 md:h-80 overflow-hidden rounded-2xl border border-border-strong mb-4 sm:mb-6">
+        <div className="relative w-full h-72 md:h-96 overflow-hidden rounded-2xl border border-border-strong mb-6">
           <img
             src={caseStudy.image}
             alt={caseStudy.title}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { CAPABILITIES } from '../constants/data';
+import { CAPABILITIES, SERVICE_CATALOG } from '../constants/data';
+import { Magnetic } from './Magnetic';
 
 export default function WhatWeDo({ onSelectCapability }) {
   return (
@@ -11,10 +12,10 @@ export default function WhatWeDo({ onSelectCapability }) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl gap-space-md">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-surface-card border border-border-strong text-primary-container font-label-uppercase text-xs tracking-widest uppercase mb-1">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-surface-charcoal border border-secondary/40 text-secondary font-label-uppercase text-xs tracking-widest uppercase mb-1">
               CORE CAPABILITIES
             </span>
-            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-pure-white uppercase tracking-tight mt-1">
+            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase tracking-tight mt-1">
               WHAT WE DO
             </h2>
           </div>
@@ -23,41 +24,89 @@ export default function WhatWeDo({ onSelectCapability }) {
           </p>
         </div>
 
-        {/* 5 Vertical Visual Cards */}
+        {/* 5 Vertical Visual Cards (Dark photo scrim preserved for white text readability) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
           {CAPABILITIES.map((item) => (
+            <Magnetic key={item.id} strength={0.16} scale={1.02} maxOffset={7}>
+              <div
+                onClick={() => onSelectCapability && onSelectCapability(item)}
+                className="relative h-[420px] bg-[#3B0204] border border-border-subtle rounded-2xl overflow-hidden group hover:border-secondary/80 transition-all duration-300 flex flex-col justify-end p-space-md cursor-pointer shadow-lg hover:shadow-secondary/10"
+              >
+                {/* Background Photography with Deep Maroon Scrim */}
+                <div className="absolute inset-0 z-0">
+                  <img
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-65 group-hover:opacity-85"
+                    alt={item.title}
+                    src={item.image}
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#3B0204]/95 via-[#3B0204]/50 to-transparent"></div>
+                </div>
+
+                {/* Content overlay */}
+                <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="w-9 h-9 rounded-xl bg-black/75 backdrop-blur-sm border border-white/20 flex items-center justify-center text-pure-white mb-space-sm group-hover:border-primary-container group-hover:text-primary-container transition-colors">
+                    <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                  </div>
+                  <h3 className="font-headline-md text-headline-md text-[18px] text-pure-white uppercase mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="font-body-sm text-xs sm:text-sm text-white/80 group-hover:text-pure-white transition-colors">
+                    {item.description}
+                  </p>
+                  <div className="mt-3 opacity-0 group-hover:opacity-100 transition-opacity font-label-uppercase text-xs text-primary-container flex items-center gap-1">
+                    <span>DISCOVER FORMAT</span>
+                    <span className="material-symbols-outlined text-xs">arrow_forward</span>
+                  </div>
+                </div>
+              </div>
+            </Magnetic>
+          ))}
+        </div>
+
+        {/* Complete Text-Only Service Directory with Magnetic Hover */}
+        <div className="mt-space-2xl grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+          {SERVICE_CATALOG.map((category) => (
             <div
-              key={item.id}
-              onClick={() => onSelectCapability && onSelectCapability(item)}
-              className="relative h-[420px] bg-surface-charcoal border border-border-subtle rounded-2xl overflow-hidden group hover:border-primary-container transition-all duration-300 flex flex-col justify-end p-space-md cursor-pointer shadow-lg hover:shadow-primary-container/10"
+              key={category.code}
+              className="bg-surface-charcoal border border-border-subtle rounded-2xl p-5 sm:p-space-lg flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow"
             >
-              {/* Background Photography with Gradient */}
-              <div className="absolute inset-0 z-0">
-                <img
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-50 group-hover:opacity-75"
-                  alt={item.title}
-                  src={item.image}
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-black via-surface-black/60 to-transparent"></div>
+              <div className="flex items-center justify-between border-b border-border-subtle pb-3">
+                <span className={`font-label-uppercase text-xs tracking-widest font-bold ${category.accent}`}>
+                  {category.code} · {category.group}
+                </span>
+                <span className="font-label-uppercase text-[10px] text-text-muted">
+                  {category.items.length} SERVICES
+                </span>
               </div>
 
-              {/* Content overlay */}
-              <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1">
-                <div className="w-9 h-9 rounded-xl bg-surface-black/80 backdrop-blur-sm border border-border-strong flex items-center justify-center text-pure-white mb-space-sm group-hover:border-primary-container group-hover:text-primary-container transition-colors">
-                  <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
-                </div>
-                <h3 className="font-headline-md text-headline-md text-[18px] text-pure-white uppercase mb-1">
-                  {item.title}
-                </h3>
-                <p className="font-body-sm text-xs sm:text-sm text-text-muted group-hover:text-pure-white/90 transition-colors">
-                  {item.description}
-                </p>
-                <div className="mt-3 opacity-0 group-hover:opacity-100 transition-opacity font-label-uppercase text-xs text-primary-container flex items-center gap-1">
-                  <span>DISCOVER FORMAT</span>
-                  <span className="material-symbols-outlined text-xs">arrow_forward</span>
-                </div>
-              </div>
+              <ul className="flex flex-col gap-1.5">
+                {category.items.map((service) => (
+                  <li key={service.name}>
+                    <Magnetic strength={0.2} scale={1.015} maxOffset={6}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onSelectCapability && onSelectCapability({ title: service.name })
+                        }
+                        className="w-full text-left group flex items-start justify-between gap-3 p-3 rounded-xl border border-transparent hover:border-border-subtle hover:bg-surface-black transition-colors cursor-pointer"
+                      >
+                        <div>
+                          <span className="font-headline-md text-sm text-on-surface uppercase group-hover:text-primary-container transition-colors block">
+                            {service.name}
+                          </span>
+                          <span className="font-body-sm text-xs text-text-muted leading-snug block mt-0.5">
+                            {service.desc}
+                          </span>
+                        </div>
+                        <span className="material-symbols-outlined text-sm text-text-muted group-hover:text-primary-container group-hover:translate-x-1 transition-all shrink-0 mt-0.5">
+                          arrow_forward
+                        </span>
+                      </button>
+                    </Magnetic>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

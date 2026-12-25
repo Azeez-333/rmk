@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Magnetic } from './Magnetic';
 
 const COLOR_PRESETS = [
   { name: 'Obsidian Black', hex: '#141416' },
@@ -90,7 +91,7 @@ function DimensionControl({ label, value, min, max, onChange }) {
               setDraft(null);
               onChange(Math.max(min, value - 10));
             }}
-            className="w-6 h-6 rounded-md bg-surface-black border border-border-strong text-pure-white hover:border-primary-container text-xs font-bold flex items-center justify-center transition-colors"
+            className="w-6 h-6 rounded-md bg-surface-black border border-border-strong text-on-surface hover:border-primary-container text-xs font-bold flex items-center justify-center transition-colors"
           >
             −
           </button>
@@ -105,7 +106,7 @@ function DimensionControl({ label, value, min, max, onChange }) {
               onKeyDown={(e) => {
                 if (e.key === 'Enter') commitValue(draft);
               }}
-              className="w-9 bg-transparent text-pure-white font-label-uppercase text-xs text-center focus:outline-none tabular-nums"
+              className="w-9 bg-transparent text-on-surface font-label-uppercase text-xs text-center focus:outline-none tabular-nums"
             />
             <span className="font-label-uppercase text-[9px] text-text-muted">mm</span>
           </div>
@@ -116,7 +117,7 @@ function DimensionControl({ label, value, min, max, onChange }) {
               setDraft(null);
               onChange(Math.min(max, value + 10));
             }}
-            className="w-6 h-6 rounded-md bg-surface-black border border-border-strong text-pure-white hover:border-primary-container text-xs font-bold flex items-center justify-center transition-colors"
+            className="w-6 h-6 rounded-md bg-surface-black border border-border-strong text-on-surface hover:border-primary-container text-xs font-bold flex items-center justify-center transition-colors"
           >
             +
           </button>
@@ -180,7 +181,7 @@ function CustomColorPopover({ color, onChange, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="font-label-uppercase text-[10px] text-text-muted hover:text-pure-white px-2 py-0.5 rounded bg-surface-black border border-border-subtle"
+          className="font-label-uppercase text-[10px] text-text-muted hover:text-on-surface px-2 py-0.5 rounded bg-surface-black border border-border-subtle"
         >
           DONE
         </button>
@@ -264,7 +265,7 @@ function CustomColorPopover({ color, onChange, onClose }) {
           onChange={(e) => handleHexInput(e.target.value)}
           onBlur={() => setHexDraft(null)}
           aria-label="Hex color code"
-          className="w-20 px-2 py-1 rounded-md bg-surface-black border border-border-strong text-pure-white font-label-uppercase text-[11px] text-center focus:outline-none focus:border-primary-container"
+          className="w-20 px-2 py-1 rounded-md bg-surface-black border border-border-strong text-on-surface font-label-uppercase text-[11px] text-center focus:outline-none focus:border-primary-container"
         />
       </div>
     </div>
@@ -378,7 +379,7 @@ export default function BoxCustomizer({ onRequestQuote }) {
             <div className="inline-flex items-center gap-space-xs font-label-uppercase text-xs text-secondary tracking-widest uppercase mb-1 px-3 py-1 rounded-full bg-surface-black border border-border-strong">
               3D BOX STUDIO
             </div>
-            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-pure-white uppercase tracking-tight">
+            <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase tracking-tight">
               CUSTOMIZE YOUR <span className="text-primary-container">3D</span> BOX.
             </h2>
             <p className="font-body-md text-sm sm:text-base text-text-muted mt-2 max-w-2xl">
@@ -389,7 +390,7 @@ export default function BoxCustomizer({ onRequestQuote }) {
             <button
               type="button"
               onClick={() => setIsLidOpen((prev) => !prev)}
-              className="px-4 py-2 rounded-full bg-surface-black border border-border-strong text-pure-white font-label-uppercase text-xs hover:border-primary-container transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-surface-black border border-border-strong text-on-surface font-label-uppercase text-xs hover:border-primary-container transition-colors flex items-center gap-1.5"
             >
               <span className="material-symbols-outlined text-sm text-secondary">
                 {isLidOpen ? 'inventory_2' : 'unarchive'}
@@ -401,8 +402,8 @@ export default function BoxCustomizer({ onRequestQuote }) {
               onClick={() => setAutoSpin((prev) => !prev)}
               className={`px-4 py-2 rounded-full border font-label-uppercase text-xs transition-colors flex items-center gap-1.5 ${
                 autoSpin
-                  ? 'bg-primary-container/15 border-primary-container text-pure-white'
-                  : 'bg-surface-black border-border-strong text-text-muted hover:text-pure-white'
+                  ? 'bg-primary-container/15 border-primary-container text-on-surface'
+                  : 'bg-surface-black border-border-strong text-text-muted hover:text-on-surface'
               }`}
             >
               <span className="material-symbols-outlined text-sm">360</span>
@@ -419,7 +420,7 @@ export default function BoxCustomizer({ onRequestQuote }) {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            className="lg:col-span-7 relative min-h-[380px] sm:min-h-[500px] rounded-2xl bg-surface-black border border-border-strong overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none"
+            className="lg:col-span-7 relative min-h-[380px] sm:min-h-[500px] rounded-2xl bg-surface-charcoal border border-border-strong overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-radial-glow opacity-75" />
 
@@ -427,7 +428,7 @@ export default function BoxCustomizer({ onRequestQuote }) {
               DRAG TO ROTATE 360°
             </div>
 
-            <div className="absolute bottom-4 left-4 z-20 px-3 py-1.5 rounded-full bg-surface-charcoal/90 border border-border-subtle font-label-uppercase text-[10px] sm:text-[11px] text-pure-white pointer-events-none">
+            <div className="absolute bottom-4 left-4 z-20 px-3 py-1.5 rounded-full bg-surface-charcoal/90 border border-border-subtle font-label-uppercase text-[10px] sm:text-[11px] text-on-surface pointer-events-none">
               {widthMm}×{depthMm}×{heightMm}mm • {thicknessMm}mm • {colorLabel} • {texture.name}
             </div>
 
@@ -575,8 +576,8 @@ export default function BoxCustomizer({ onRequestQuote }) {
               {/* 1. Dimensions: Width, Depth, Height & Thickness */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-label-uppercase text-xs text-pure-white tracking-widest">
-                    01 // SIZE &amp; THICKNESS
+                  <span className="font-label-uppercase text-xs text-on-surface tracking-widest">
+                    01 · SIZE &amp; THICKNESS
                   </span>
                   <span className="font-label-uppercase text-[11px] text-secondary">
                     {widthMm} × {depthMm} × {heightMm} mm
@@ -621,8 +622,8 @@ export default function BoxCustomizer({ onRequestQuote }) {
                           onClick={() => setThicknessMm(t)}
                           className={`py-1.5 rounded-lg border font-label-uppercase text-[11px] transition-colors ${
                             active
-                              ? 'bg-primary-container/15 border-primary-container text-pure-white'
-                              : 'bg-surface-charcoal/50 border-border-subtle text-text-muted hover:text-pure-white'
+                              ? 'bg-primary-container/15 border-primary-container text-on-surface font-bold'
+                              : 'bg-surface-charcoal/50 border-border-subtle text-text-muted hover:text-on-surface'
                           }`}
                         >
                           {t.toFixed(1)}mm
@@ -636,8 +637,8 @@ export default function BoxCustomizer({ onRequestQuote }) {
               {/* 2. Color Picker (RMK Dark Theme) */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-label-uppercase text-xs text-pure-white tracking-widest">
-                    02 // BOARD COLOR
+                  <span className="font-label-uppercase text-xs text-on-surface tracking-widest">
+                    02 · BOARD COLOR
                   </span>
                   <span className="font-label-uppercase text-[11px] text-text-muted">
                     {colorLabel}
@@ -670,8 +671,8 @@ export default function BoxCustomizer({ onRequestQuote }) {
                     onClick={() => setIsColorStudioOpen((prev) => !prev)}
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all ${
                       isColorStudioOpen
-                        ? 'border-primary-container bg-primary-container/20 text-pure-white'
-                        : 'border-dashed border-border-strong bg-surface-charcoal text-pure-white hover:border-secondary'
+                        ? 'border-primary-container bg-primary-container/20 text-on-surface'
+                        : 'border-dashed border-border-strong bg-surface-charcoal text-on-surface hover:border-secondary'
                     }`}
                   >
                     <span className="material-symbols-outlined text-sm">palette</span>
@@ -689,8 +690,8 @@ export default function BoxCustomizer({ onRequestQuote }) {
 
               {/* 3. Surface Texture */}
               <div>
-                <span className="font-label-uppercase text-xs text-pure-white tracking-widest block mb-2">
-                  03 // SURFACE TEXTURE
+                <span className="font-label-uppercase text-xs text-on-surface tracking-widest block mb-2">
+                  03 · SURFACE TEXTURE
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {TEXTURES.map((tex) => {
@@ -711,7 +712,7 @@ export default function BoxCustomizer({ onRequestQuote }) {
                             style={{ backgroundColor: boxColor }}
                             className={`w-3.5 h-3.5 rounded border border-border-strong shrink-0 ${tex.className}`}
                           />
-                          <span className="font-label-uppercase text-[11px] text-pure-white truncate">
+                          <span className="font-label-uppercase text-[11px] text-on-surface truncate">
                             {tex.name}
                           </span>
                         </div>
@@ -726,8 +727,8 @@ export default function BoxCustomizer({ onRequestQuote }) {
 
               {/* 4. Metallic Foil Accent */}
               <div>
-                <span className="font-label-uppercase text-xs text-pure-white tracking-widest block mb-2">
-                  04 // FOIL &amp; STAMPING
+                <span className="font-label-uppercase text-xs text-on-surface tracking-widest block mb-2">
+                  04 · FOIL &amp; STAMPING
                 </span>
                 <div className="grid grid-cols-2 gap-2">
                   {FOIL_ACCENTS.map((item) => {
@@ -747,7 +748,7 @@ export default function BoxCustomizer({ onRequestQuote }) {
                           style={{ backgroundColor: item.hex }}
                           className="w-3.5 h-3.5 rounded-full border border-white/20 shrink-0"
                         />
-                        <span className="font-label-uppercase text-[11px] text-pure-white truncate">
+                        <span className="font-label-uppercase text-[11px] text-on-surface truncate">
                           {item.name}
                         </span>
                       </button>
@@ -760,9 +761,9 @@ export default function BoxCustomizer({ onRequestQuote }) {
               <div>
                 <label
                   htmlFor="box-brand-stamp"
-                  className="font-label-uppercase text-xs text-pure-white tracking-widest block mb-1.5"
+                  className="font-label-uppercase text-xs text-on-surface tracking-widest block mb-1.5"
                 >
-                  05 // LID STAMP TEXT
+                  05 · LID STAMP TEXT
                 </label>
                 <input
                   id="box-brand-stamp"
@@ -771,20 +772,22 @@ export default function BoxCustomizer({ onRequestQuote }) {
                   value={brandText}
                   onChange={(e) => setBrandText(e.target.value)}
                   placeholder="YOUR BRAND NAME"
-                  className="w-full px-3.5 py-2 rounded-xl bg-surface-charcoal border border-border-strong text-pure-white font-label-uppercase text-xs tracking-widest focus:outline-none focus:border-primary-container transition-colors"
+                  className="w-full px-3.5 py-2 rounded-xl bg-surface-charcoal border border-border-strong text-on-surface font-label-uppercase text-xs tracking-widest focus:outline-none focus:border-primary-container transition-colors"
                 />
               </div>
             </div>
 
             {/* CTA */}
-            <button
-              type="button"
-              onClick={handleQuote}
-              className="foil-shimmer w-full py-3.5 rounded-full bg-primary-container text-pure-white font-button-text text-xs sm:text-sm uppercase tracking-wider font-bold hover:brightness-110 transition-all shadow-lg shadow-primary-container/20 flex items-center justify-center gap-2"
-            >
-              <span>GET QUOTE FOR THIS DESIGN</span>
-              <span className="material-symbols-outlined text-base">arrow_forward</span>
-            </button>
+            <Magnetic className="w-full">
+              <button
+                type="button"
+                onClick={handleQuote}
+                className="foil-shimmer w-full py-3.5 rounded-full bg-primary-container text-pure-white font-button-text text-xs sm:text-sm uppercase tracking-wider font-bold hover:brightness-110 transition-all shadow-lg shadow-primary-container/20 flex items-center justify-center gap-2"
+              >
+                <span>GET QUOTE FOR THIS DESIGN</span>
+                <span className="material-symbols-outlined text-base">arrow_forward</span>
+              </button>
+            </Magnetic>
           </div>
         </div>
       </div>
