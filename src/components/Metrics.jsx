@@ -43,7 +43,7 @@ export default function Metrics() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-surface-black py-8 sm:py-space-2xl px-4 sm:px-margin-mobile lg:px-margin border-b border-border-subtle"
+      className="w-full bg-transparent py-8 sm:py-space-2xl px-4 sm:px-margin-mobile lg:px-margin border-b border-white/30"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-gutter">
         {METRICS.map((metric, idx) => (

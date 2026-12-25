@@ -370,7 +370,7 @@ export default function BoxCustomizer({ onRequestQuote }) {
   return (
     <section
       id="customizer"
-      className="w-full bg-surface-charcoal py-space-3xl px-margin-mobile lg:px-margin border-b border-border-subtle scroll-mt-24"
+      className="w-full bg-white/35 backdrop-blur-sm py-space-3xl px-margin-mobile lg:px-margin border-b border-white/30 scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}

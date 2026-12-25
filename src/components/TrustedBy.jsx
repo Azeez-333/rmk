@@ -6,7 +6,7 @@ export default function TrustedBy() {
   const marqueeBrands = [...TRUSTED_BRANDS, ...TRUSTED_BRANDS, ...TRUSTED_BRANDS];
 
   return (
-    <section className="w-full bg-surface-charcoal border-y border-border-subtle py-7 sm:py-9 overflow-hidden select-none">
+    <section className="w-full bg-[#FAF8F5] border-y border-border-subtle py-7 sm:py-9 overflow-hidden select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-margin-mobile lg:px-margin mb-5 flex items-center justify-between">
         <span className="font-label-uppercase text-[11px] sm:text-xs tracking-widest text-secondary font-bold uppercase">
           OUR CUSTOMERS · CLIENT EXPERIENCE

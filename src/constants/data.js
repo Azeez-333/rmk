@@ -7,14 +7,16 @@ export const BRAND_INFO = {
     actionText: "REQUEST A QUOTE -> GET STARTED",
   },
   resolutionSpec: "BOXES • BAGS • PREMIUM PACKAGING • CHENNAI",
+  locationUrl: "https://maps.app.goo.gl/Pt56A91ivUoDBsCt7",
+  locationName: "RMK Enterprises · Chennai",
   copyright: `© ${new Date().getFullYear()} RMK ENTERPRISES. ALL RIGHTS RESERVED.`,
 };
 
 export const NAV_LINKS = [
-  { label: "3D STUDIO", href: "#customizer", id: "customizer" },
-  { label: "WHAT WE DO", href: "#what-we-do", id: "what-we-do" },
-  { label: "PROCESS", href: "#process", id: "process" },
-  { label: "CONTACT", href: "#contact", id: "contact" },
+  { label: "SERVICES", href: "#what-we-do", id: "what-we-do", type: "section" },
+  { label: "PROCESS", href: "#process", id: "process", type: "section" },
+  { label: "3D STUDIO", href: "#3d-studio", id: "3d-studio", type: "page" },
+  { label: "ENQUIRY", href: "#enquiry", id: "enquiry", type: "page" },
 ];
 
 export const TRUSTED_BRANDS = [

@@ -2,11 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BRAND_INFO, NAV_LINKS } from '../constants/data';
 import { Magnetic } from './Magnetic';
 
-export default function Header({ onOpenStartProject }) {
-  const [activeSection, setActiveSection] = useState('home');
+export default function Header({ activePage = 'home', onNavigate, onOpenStartProject }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showProfileModal, setShowProfileModal] = useState(false);
   const progressBarRef = useRef(null);
 
   useEffect(() => {
@@ -22,19 +20,6 @@ export default function Header({ onOpenStartProject }) {
       if (progressBarRef.current) {
         progressBarRef.current.style.width = `${pct.toFixed(2)}%`;
       }
-
-      const sections = ['customizer', 'what-we-do', 'process', 'contact'];
-      let current = 'home';
-      for (const sec of sections) {
-        const el = document.getElementById(sec);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 160 && rect.bottom >= 160) {
-            current = sec;
-          }
-        }
-      }
-      setActiveSection(current);
     };
 
     const handleScroll = () => {
@@ -51,13 +36,17 @@ export default function Header({ onOpenStartProject }) {
     };
   }, []);
 
-  const handleNavClick = (e, targetId) => {
+  const handleNavClick = (e, link) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setActiveSection(targetId);
+    if (onNavigate) {
+      if (typeof link === 'string') {
+        onNavigate(link);
+      } else if (link.type === 'section') {
+        onNavigate('home', link.id);
+      } else {
+        onNavigate(link.id);
+      }
     }
   };
 
@@ -99,7 +88,7 @@ export default function Header({ onOpenStartProject }) {
                 href="#home"
                 onClick={(e) => handleNavClick(e, 'home')}
                 className={`inline-flex items-center px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
-                  activeSection === 'home'
+                  activePage === 'home'
                     ? 'bg-primary-container/10 text-primary-container font-bold'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-card'
                 }`}
@@ -108,12 +97,12 @@ export default function Header({ onOpenStartProject }) {
               </a>
             </Magnetic>
             {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
+              const isActive = link.type === 'page' && activePage === link.id;
               return (
                 <Magnetic key={link.id} strength={0.38} scale={1.04} maxOffset={5}>
                   <a
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.id)}
+                    onClick={(e) => handleNavClick(e, link)}
                     className={`inline-flex items-center px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-primary-container/10 text-primary-container font-bold'
@@ -129,18 +118,6 @@ export default function Header({ onOpenStartProject }) {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <Magnetic strength={0.32} scale={1.03} maxOffset={5}>
-              <button
-                onClick={() => {
-                  const contactEl = document.getElementById('contact') || document.getElementById('brief');
-                  if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="hidden lg:inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-border-strong bg-surface-card text-on-surface font-button-text text-[11px] uppercase tracking-wider hover:border-secondary hover:text-primary-container transition-colors cursor-pointer whitespace-nowrap"
-              >
-                GET IN TOUCH
-              </button>
-            </Magnetic>
-
             <Magnetic strength={0.4} scale={1.04} maxOffset={6}>
               <button
                 onClick={onOpenStartProject}
@@ -148,16 +125,6 @@ export default function Header({ onOpenStartProject }) {
               >
                 <span>REQUEST QUOTE</span>
                 <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
-              </button>
-            </Magnetic>
-
-            <Magnetic strength={0.35} scale={1.06} maxOffset={5}>
-              <button
-                onClick={() => setShowProfileModal(!showProfileModal)}
-                title="RMK Enterprises Account"
-                className="w-8 h-8 rounded-full bg-surface-card border border-border-strong flex items-center justify-center text-primary-container hover:bg-primary-container hover:text-pure-white hover:border-primary-container transition-colors cursor-pointer shrink-0"
-              >
-                <span className="material-symbols-outlined text-[17px]">person</span>
               </button>
             </Magnetic>
 
@@ -190,7 +157,7 @@ export default function Header({ onOpenStartProject }) {
                 href="#home"
                 onClick={(e) => handleNavClick(e, 'home')}
                 className={`py-2 px-3 rounded-xl transition-colors ${
-                  activeSection === 'home'
+                  activePage === 'home'
                     ? 'text-primary-container bg-primary-container/10 font-bold'
                     : 'text-on-surface hover:bg-surface-card'
                 }`}
@@ -198,12 +165,12 @@ export default function Header({ onOpenStartProject }) {
                 HOME
               </a>
               {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.id;
+                const isActive = link.type === 'page' && activePage === link.id;
                 return (
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.id)}
+                    onClick={(e) => handleNavClick(e, link)}
                     className={`py-2 px-3 rounded-xl transition-colors ${
                       isActive
                         ? 'text-primary-container bg-primary-container/10 font-bold'
@@ -229,62 +196,6 @@ export default function Header({ onOpenStartProject }) {
           </div>
         )}
       </header>
-
-      {/* Profile Modal */}
-      {showProfileModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          onClick={() => setShowProfileModal(false)}
-        >
-          <div
-            className="w-80 bg-surface-charcoal border border-border-strong rounded-2xl p-5 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-pure-white font-bold text-sm">
-                  RM
-                </div>
-                <div>
-                  <h4 className="font-headline-md text-[14px] text-on-surface uppercase">RMK Enterprises</h4>
-                  <p className="text-xs text-text-muted">High-Priority Desk</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowProfileModal(false)}
-                className="w-6 h-6 rounded-full flex items-center justify-center text-text-muted hover:text-on-surface hover:bg-surface-card transition-colors cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="py-4 space-y-3 font-body-sm text-xs text-text-muted">
-              <div className="flex justify-between items-center py-1 border-b border-border-subtle/40">
-                <span>Production Line Status:</span>
-                <span className="text-secondary font-bold uppercase">Optimal · Ready</span>
-              </div>
-              <div className="flex justify-between items-center py-1 border-b border-border-subtle/40">
-                <span>Service Focus:</span>
-                <span className="text-on-surface">Chennai &amp; Local</span>
-              </div>
-              <div className="flex justify-between items-center py-1">
-                <span>Core Categories:</span>
-                <span className="text-primary-container font-bold">Boxes · Bags · Print</span>
-              </div>
-            </div>
-            <Magnetic strength={0.25} scale={1.02} maxOffset={5}>
-              <button
-                onClick={() => {
-                  setShowProfileModal(false);
-                  onOpenStartProject();
-                }}
-                className="w-full py-2.5 rounded-full bg-primary-container text-pure-white font-button-text text-xs uppercase tracking-wider hover:bg-[#3B0204] transition-colors cursor-pointer shadow-md"
-              >
-                Request Quote
-              </button>
-            </Magnetic>
-          </div>
-        </div>
-      )}
     </>
   );
 }

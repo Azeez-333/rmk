@@ -1,4 +1,13 @@
 import React, { useState } from 'react';
+import CustomSelect from './CustomSelect';
+
+const VOLUME_OPTIONS = [
+  { value: '250', label: 'Sample Run (250 units)' },
+  { value: '500', label: 'Pilot (500 units)' },
+  { value: '1000', label: 'Standard (1,000 units)' },
+  { value: '5000', label: 'High Volume (5,000 units)' },
+  { value: '10000', label: 'Enterprise (10,000+ units)' },
+];
 
 export default function StartProjectModal({ isOpen, onClose, initialCategory, onQuoteSubmitted }) {
   const [category, setCategory] = useState(initialCategory || 'Custom Boxes');
@@ -143,17 +152,12 @@ export default function StartProjectModal({ isOpen, onClose, initialCategory, on
               <label className="block font-label-uppercase text-xs text-text-muted uppercase mb-1">
                 Estimated Volume
               </label>
-              <select
+              <CustomSelect
                 value={volume}
-                onChange={(e) => setVolume(e.target.value)}
-                className="w-full h-11 bg-surface-container-lowest border border-border-strong rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary-container text-xs cursor-pointer"
-              >
-                <option value="250">Sample Run (250 units)</option>
-                <option value="500">Pilot (500 units)</option>
-                <option value="1000">Standard (1,000 units)</option>
-                <option value="5000">High Volume (5,000 units)</option>
-                <option value="10000">Enterprise (10,000+ units)</option>
-              </select>
+                onChange={setVolume}
+                options={VOLUME_OPTIONS}
+                buttonClassName="h-11 px-3 text-xs"
+              />
             </div>
             <div>
               <label className="block font-label-uppercase text-xs text-text-muted uppercase mb-1">

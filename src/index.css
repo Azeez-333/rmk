@@ -9,7 +9,7 @@
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
-    background-color: #FFFFFF;
+    background-color: #E4EAD9;
     color: #3B0204;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
@@ -26,7 +26,7 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #FFFFFF;
+    background: #E4EAD9;
   }
   ::-webkit-scrollbar-thumb {
     background: #C28E42;
@@ -232,6 +232,10 @@
   border: 2px solid #ffffff;
   box-shadow: 0 0 8px rgba(255, 84, 78, 0.45);
   cursor: pointer;
+}
+
+.rmk-mesh-bg {
+  background-color: #E4EAD9;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,7 @@ export default function WhatWeDo({ onSelectCapability }) {
   return (
     <section
       id="what-we-do"
-      className="w-full bg-surface-black py-space-3xl px-margin-mobile lg:px-margin border-b border-border-subtle scroll-mt-24"
+      className="w-full bg-transparent py-space-3xl px-margin-mobile lg:px-margin border-b border-white/30 scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -24,23 +24,29 @@ export default function WhatWeDo({ onSelectCapability }) {
           </p>
         </div>
 
-        {/* 5 Vertical Visual Cards (Dark photo scrim preserved for white text readability) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+        {/* 5 Vertical Visual Cards (Horizontal snap-scroll on mobile/tablet, 5-column grid on desktop) */}
+        <div className="flex lg:grid lg:grid-cols-5 overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-space-md pb-2 -mx-4 px-4 lg:mx-0 lg:px-0">
           {CAPABILITIES.map((item) => (
-            <Magnetic key={item.id} strength={0.16} scale={1.02} maxOffset={7}>
+            <Magnetic
+              key={item.id}
+              strength={0.16}
+              scale={1.02}
+              maxOffset={7}
+              className="shrink-0 w-[68vw] sm:w-[250px] lg:w-auto snap-start"
+            >
               <div
                 onClick={() => onSelectCapability && onSelectCapability(item)}
-                className="relative h-[420px] bg-[#3B0204] border border-border-subtle rounded-2xl overflow-hidden group hover:border-secondary/80 transition-all duration-300 flex flex-col justify-end p-space-md cursor-pointer shadow-lg hover:shadow-secondary/10"
+                className="relative h-[300px] sm:h-[360px] lg:h-[420px] bg-[#3B0204] border border-border-subtle rounded-2xl overflow-hidden group hover:border-secondary/80 transition-all duration-300 flex flex-col justify-end p-space-md cursor-pointer shadow-lg hover:shadow-secondary/10"
               >
-                {/* Background Photography with Deep Maroon Scrim */}
+                {/* Background Photography with Light Bottom Scrim */}
                 <div className="absolute inset-0 z-0">
                   <img
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-65 group-hover:opacity-85"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-95 group-hover:opacity-100"
                     alt={item.title}
                     src={item.image}
-                    loading="lazy"
+                    loading="eager"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#3B0204]/95 via-[#3B0204]/50 to-transparent"></div>
+                  <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#3B0204]/85 via-[#3B0204]/35 to-transparent"></div>
                 </div>
 
                 {/* Content overlay */}

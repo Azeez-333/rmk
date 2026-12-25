@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
+import { BRAND_INFO } from '../constants/data';
+import CustomSelect from './CustomSelect';
 import { Magnetic } from './Magnetic';
+
+const ORDER_PROFILE_OPTIONS = [
+  { value: 'pilot', label: 'Small Business Orders' },
+  { value: 'growth', label: 'Corporate Orders' },
+  { value: 'enterprise', label: 'Custom Packaging Projects' },
+  { value: 'gifting', label: 'Premium Packaging (Events & Hotels)' },
+];
 
 export default function ContactCta({ onOpenStartProject, onShowToast }) {
   const [email, setEmail] = useState('');
@@ -25,7 +34,7 @@ export default function ContactCta({ onOpenStartProject, onShowToast }) {
   return (
     <section
       id="contact"
-      className="w-full bg-surface-black py-space-3xl px-margin-mobile lg:px-margin scroll-mt-24"
+      className="w-full bg-transparent py-space-3xl px-margin-mobile lg:px-margin scroll-mt-24"
     >
       <div id="brief" className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
         {/* Left: Quote / Brief Callout */}
@@ -70,8 +79,19 @@ export default function ContactCta({ onOpenStartProject, onShowToast }) {
               </Magnetic>
             </div>
           </div>
-          <div className="mt-space-2xl pt-space-md border-t border-pure-white/20 flex items-center justify-between text-pure-white/80 font-label-uppercase text-xs">
-            <span>CUSTOM SIZE &amp; SPECIFICATION</span>
+          <div className="mt-space-2xl pt-space-md border-t border-pure-white/20 flex flex-wrap items-center justify-between gap-3 text-pure-white/85 font-label-uppercase text-xs">
+            <a
+              href={BRAND_INFO.locationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-pure-white transition-colors group"
+            >
+              <span className="material-symbols-outlined text-[15px]">location_on</span>
+              <span>{BRAND_INFO.locationName} · VIEW MAP</span>
+              <span className="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform">
+                arrow_outward
+              </span>
+            </a>
             <span>ON-TIME DELIVERY</span>
           </div>
           </div>
@@ -118,16 +138,12 @@ export default function ContactCta({ onOpenStartProject, onShowToast }) {
                 <label className="block font-label-uppercase text-xs text-text-muted uppercase mb-1.5">
                   Order Profile
                 </label>
-                <select
+                <CustomSelect
                   value={volume}
-                  onChange={(e) => setVolume(e.target.value)}
-                  className="w-full h-[50px] bg-surface-container-lowest border border-border-strong rounded-xl px-4 text-on-surface focus:outline-none focus:border-primary-container text-sm transition-colors cursor-pointer"
-                >
-                  <option value="pilot">Small Business Orders</option>
-                  <option value="growth">Corporate Orders</option>
-                  <option value="enterprise">Custom Packaging Projects</option>
-                  <option value="gifting">Premium Packaging (Events &amp; Hotels)</option>
-                </select>
+                  onChange={setVolume}
+                  options={ORDER_PROFILE_OPTIONS}
+                  buttonClassName="h-[50px] px-4 text-sm"
+                />
               </div>
 
               <Magnetic strength={0.25} scale={1.02} maxOffset={5} className="w-full">

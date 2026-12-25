@@ -20,7 +20,8 @@ export function Magnetic({
     if (!el) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (prefersReducedMotion || !hasFinePointer) return;
 
     const effectiveStrength = strength * 0.38;
     const maxY = Math.round(maxOffset * 0.72);
